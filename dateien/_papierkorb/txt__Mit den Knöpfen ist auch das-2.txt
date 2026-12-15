@@ -1,0 +1,1 @@
+Mit den Knöpfen ist auch das Datei-Menü weg, also Import, Export und „Neues leeres Board“. Das Board speichert sich weiterhin automatisch in board.json. Meine Testtexte habe ich wieder entfernt. Die Bedienung steht auch in

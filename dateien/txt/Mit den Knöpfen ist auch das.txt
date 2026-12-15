@@ -1,0 +1,2 @@
+# Mit den Knöpfen ist auch das Datei-Menü weg, also Import, Export und „Neues leeres Board“. 
+jhlkjlökökl
