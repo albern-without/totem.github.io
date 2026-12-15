@@ -36,7 +36,11 @@
     if (opt.body && typeof opt.body !== 'string') { opt.body = JSON.stringify(opt.body); h['Content-Type'] = 'application/json'; }
     const r = await realFetch(path.startsWith('http') ? path : API + path, { ...opt, headers: h, cache: 'no-store' });
     if (r.status === 304) return { notModified: true };
-    if (r.status === 401) { localStorage.removeItem(KEY); throw new Error('GitHub-Token ungültig – bitte neu eingeben'); }
+    if (r.status === 401) { localStorage.removeItem(KEY); declined = false; throw new Error('GitHub-Token ungültig – beim nächsten Einfügen neu eingeben'); }
+    if (r.status === 403 && token() && /personal access token|not accessible/i.test((await r.clone().json().catch(() => ({}))).message || '')) {
+      localStorage.removeItem(KEY); declined = false;   // Token ohne Schreibrecht: vergessen, beim nächsten Einfügen neu fragen
+      throw new Error('Token darf nicht schreiben – neuen Token mit „Contents: Read and write“ für dieses Repo anlegen und beim nächsten Einfügen eingeben');
+    }
     if (!r.ok) { const e = new Error(`GitHub: ${r.status} ${(await r.json().catch(() => ({}))).message || ''}`.trim()); e.status = r.status; throw e; }
     r.etag = r.headers.get('ETag');
     const j = await r.json(); Object.defineProperty(j, '_etag', { value: r.headers.get('ETag') }); return j;
@@ -198,9 +202,22 @@
 
   /* ---------- Board: Bild-Adressen umschreiben (lokal /dateien/… <-> GitHub) ---------- */
   const url = rel => { const p = 'dateien/' + rel; return raw(/\.txt$/i.test(rel) ? head : (firstSeen.get(p) || head), p); };
-  const cover = rel => raw(firstSeen.get(coverPfad(rel)) || head, coverPfad(rel));
+  /* Cover: aus dem Repo, sonst im Browser aus der ersten PDF-Seite erzeugen (und mit Token gleich ins Repo legen) */
+  const covers = new Map();
+  function cover(rel) {
+    if (covers.has(rel)) return covers.get(rel) || '';
+    if (tree.has(coverPfad(rel))) return raw(firstSeen.get(coverPfad(rel)) || head, coverPfad(rel));
+    covers.set(rel, null);
+    (async () => {
+      const buf = await (await realFetch(raw(head, 'dateien/' + rel))).arrayBuffer(), png = await pdfCover(buf);
+      const u = URL.createObjectURL(new Blob([png], { type: 'image/png' })); covers.set(rel, u);
+      window.dispatchEvent(new CustomEvent('gh-cover', { detail: { rel, url: u } }));
+      if (token()) { pending.set(coverPfad(rel), { b64: b64(png) }); commit('PDF-Cover erzeugt').catch(() => { }); }
+    })().catch(e => { covers.delete(rel); console.warn('Cover', rel, e); });
+    return '';
+  }
   function boardIn(d) { for (const it of (d && d.items) || []) if (it.file && it.src) it.src = it.type === 'img' ? url(it.file) : cover(it.file); return d; }
-  function boardOut(d) { for (const it of (d && d.items) || []) if (it.file && it.src) it.src = (it.type === 'img' ? '/dateien/' : '/api/cover/') + enc(it.file); return d; }
+  function boardOut(d) { for (const it of (d && d.items) || []) if (it.file && (it.src || (it.type === 'file' && /\.pdf$/i.test(it.file)))) it.src = (it.type === 'img' ? '/dateien/' : '/api/cover/') + enc(it.file); return d; }
 
   async function textOf(sha, p) { if (!textCache.has(sha)) textCache.set(sha, await (await realFetch(raw(head, p))).text()); return textCache.get(sha); }
   async function bytesOf(p) { return new Uint8Array(await (await realFetch(raw(head, p), { cache: 'no-store' })).arrayBuffer()); }
