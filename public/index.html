@@ -191,7 +191,7 @@ textarea.json{width:100%;height:220px;border:1px solid var(--line);border-radius
   const firstSeen = new Map();     // Pfad -> Commit, in dem die Datei zuerst gesehen wurde (stabile Bild-URLs)
   const textCache = new Map();     // blob-sha -> Text
   const pending = new Map();       // Pfad -> {text} | {b64} | {sha} | null (l√∂schen)
-  let ver = 'gh', knownBoard = null, declined = false, chain = Promise.resolve(), boardTimer = 0;
+  let ver = 'gh', knownBoard = null, lastBoard = null, declined = false, chain = Promise.resolve(), boardTimer = 0;
 
   const token = () => localStorage.getItem(KEY) || '';
   const enc = p => p.split('/').map(encodeURIComponent).join('/');
@@ -214,13 +214,13 @@ textarea.json{width:100%;height:220px;border:1px solid var(--line);border-radius
   }
 
   /* ---------- Lesen ---------- */
-  async function loadTree(sha) {
+  async function loadTree(sha, own) {
     const t = await gh(`/git/trees/${sha}?recursive=1`);
     tree = new Map(t.tree.filter(e => e.type === 'blob').map(e => [e.path, e.sha]));
     for (const p of tree.keys()) if (!firstSeen.has(p)) firstSeen.set(p, sha);
     head = sha;
     const b = tree.get('board.json') || null;
-    if (knownBoard === null) knownBoard = b;
+    if (knownBoard === null || own) knownBoard = b;
     else if (b !== knownBoard && !pending.has('board.json')) { knownBoard = b; ver = 'gh-' + Date.now(); }   // anderswo ge√§ndert -> Seite neu laden
   }
   async function refresh(force) {
@@ -274,7 +274,8 @@ textarea.json{width:100%;height:220px;border:1px solid var(--line);border-radius
       try { await gh(`/git/refs/heads/${branch}`, { method: 'PATCH', body: { sha: c.sha } }); }
       catch (e) { if (e.status === 422 && attempt < 3) continue; throw e; }
       for (const p of batch.keys()) if (pending.get(p) === batch.get(p)) pending.delete(p);
-      await loadTree(c.sha); etag = null; knownBoard = tree.get('board.json') || null;
+      await loadTree(c.sha, true); etag = null;   // eigener Commit: kein Neuladen ausl√∂sen
+      if (batch.has('board.json')) lastBoard = batch.get('board.json').text;
       for (const [p, v] of batch) if (v !== null) firstSeen.set(p, c.sha);
       break;
     }
@@ -396,11 +397,14 @@ textarea.json{width:100%;height:220px;border:1px solid var(--line);border-radius
     const body = async () => JSON.parse(typeof init.body === 'string' ? init.body : await new Response(init.body).text());
     if (path === '/api/board' && method === 'GET') {
       if (!tree.has('board.json')) return json(null);
-      return json(boardIn(await (await realFetch(raw(head, 'board.json'))).json()));
+      const d = await (await realFetch(raw(head, 'board.json'))).json(); lastBoard = JSON.stringify(d);
+      return json(boardIn(d));
     }
     if (path === '/api/board' && method === 'PUT') {
       if (!token()) return json({ ok: true });                 // Besucher:innen: nur ansehen
-      pending.set('board.json', { text: JSON.stringify(boardOut(JSON.parse(init.body))) });
+      const text = JSON.stringify(boardOut(JSON.parse(init.body)));
+      if (text === lastBoard && !pending.has('board.json')) return json({ ok: true });   // nichts ge√§ndert -> kein Commit
+      pending.set('board.json', { text });
       clearTimeout(boardTimer); boardTimer = setTimeout(() => commit('Board aktualisiert').catch(e => console.warn(e)), 2500);
       return json({ ok: true });
     }
