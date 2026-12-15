@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Totem Board</title>
 <style>
-/* VOICE: ein ruhiges Werkzeug – das Board ist die Bühne, die Bedienung tritt zurück
+/* VOICE: ein ruhiges Werkzeug ‚Äì das Board ist die B√ºhne, die Bedienung tritt zur√ºck
    IDEA: ein Blatt Papier auf dem Tisch, mit Werkzeugschale darunter (wie FigJam)
-   PICTURE: das Board selbst, randlos, schwarz-weiß
-   COLOUR and TYPE: Papierweiß, Tinte #1e1e1e, schwarz-weiß; Helvetica
-   LAYOUT: Titel oben links, Aktionen oben rechts, Werkzeuge unten mittig, Kontextleiste über der Auswahl */
+   PICTURE: das Board selbst, randlos, schwarz-wei√ü
+   COLOUR and TYPE: Papierwei√ü, Tinte #1e1e1e, schwarz-wei√ü; Helvetica
+   LAYOUT: Titel oben links, Aktionen oben rechts, Werkzeuge unten mittig, Kontextleiste √ºber der Auswahl */
 :root{color-scheme:light;--bg:#ffffff;--panel:#ffffff;--ink:#1e1e1e;--mute:#6b6b66;--line:#e6e6e2;--hover:#f2f2ef;--acc:#1e1e1e;--sel:#1e1e1e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -18,12 +18,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Helvetica Ne
 button,input,select,textarea{font:inherit;color:inherit}
 #stage{position:fixed;inset:0;touch-action:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
-/* Favoriten-Stern: ohne Box, erscheint beim Darüberfahren, markierte bleiben sichtbar */
+/* Favoriten-Stern: ohne Box, erscheint beim Dar√ºberfahren, markierte bleiben sichtbar */
 .fav{opacity:0;cursor:pointer;transition:opacity .15s}[data-id]:hover .fav,.fav.on{opacity:1}
-/* Bilder: S/W-Halbton; Überlagerung = Differenz (Schwarz auf Schwarz wird weiß); Hover zeigt das Original */
-/* Hover: im Bildbereich beide (alle überlappenden) Bilder in Farbe übereinander, Überlagerung wie beim Halbton (Differenz) */
+/* Bilder: S/W-Halbton; √úberlagerung = Differenz (Schwarz auf Schwarz wird wei√ü); Hover zeigt das Original */
+/* Hover: im Bildbereich beide (alle √ºberlappenden) Bilder in Farbe √ºbereinander, √úberlagerung wie beim Halbton (Differenz) */
 .imgg .hov{display:none}#hovlayer .fav{opacity:1}
-#cv.blend .ht{mix-blend-mode:difference}  /* weiße Punkte auf transparent: über Weiß schwarz, Schwarz über Schwarz invertiert zu Weiß */
+#cv.blend .ht{mix-blend-mode:difference}  /* wei√üe Punkte auf transparent: √ºber Wei√ü schwarz, Schwarz √ºber Schwarz invertiert zu Wei√ü */
 #cv.pan{cursor:grab}#cv.panning{cursor:grabbing}#cv.draw{cursor:crosshair}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06)}
 .top{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;pointer-events:none;flex-wrap:wrap}
@@ -53,11 +53,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 #ed{position:absolute;display:none;border:0;outline:2px solid var(--sel);resize:none;background:transparent;color:#1e1e1e;overflow:hidden;line-height:1.3;padding:0;z-index:4;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 /* Reine Ansicht: keine Leisten, keine Funktionsboxen */
 .top,.tools,.zoom,#ctx{display:none!important}
-/* Leseansicht: Textbox groß im DIN-Format, 10 pt, nur scrollen; Klick daneben schließt */
+/* Leseansicht: Textbox gro√ü im DIN-Format, 10 pt, nur scrollen; Klick daneben schlie√üt */
 #reader{position:fixed;inset:0;background:rgba(255,255,255,.9);display:none;place-items:center;z-index:40}
 #reader.on{display:grid}
 /* Hashtag-Leiste: schwarzer Text an der linken Kante, ohne Boxen */
-/* Menüleiste: weiß + Differenz -> auf Weiß schwarz, auf Schwarz weiß */
+/* Men√ºleiste: wei√ü + Differenz -> auf Wei√ü schwarz, auf Schwarz wei√ü */
 #tagbar{mix-blend-mode:difference;position:fixed;right:16px;top:12px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;z-index:10;max-height:calc(100vh - 28px);overflow:auto}
 #tagbar button{border:0;background:none;padding:0;margin:0;color:#fff;cursor:pointer;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;text-align:right}
 #tagbar .tr{display:flex;align-items:center;gap:12px}
@@ -128,11 +128,11 @@ textarea.json{width:100%;height:220px;border:1px solid var(--line);border-radius
 <div class="top">
   <div class="brand panel"><div class="mark" aria-hidden="true">T</div><input id="title" aria-label="Board-Titel" value="Totem"></div>
   <div class="acts panel">
-    <button class="btn ico" id="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="btn ico" id="undo" title="R√ºckg√§ngig (Strg+Z)" aria-label="R√ºckg√§ngig"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="btn ico" id="redo" title="Wiederholen (Strg+Umschalt+Z)" aria-label="Wiederholen"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
     <button class="btn" id="file" title="Neu, Import, Export"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><span class="lbl">Datei</span></button>
-    <button class="btn ico" id="help" title="Tastenkürzel (?)" aria-label="Tastenkürzel">?</button>
-    <button class="btn pri" id="arena" title="Vorschau für Are.na erzeugen"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 5"/></svg>Are.na</button>
+    <button class="btn ico" id="help" title="Tastenk√ºrzel (?)" aria-label="Tastenk√ºrzel">?</button>
+    <button class="btn pri" id="arena" title="Vorschau f√ºr Are.na erzeugen"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 5"/></svg>Are.na</button>
   </div>
 </div>
 
@@ -150,9 +150,9 @@ textarea.json{width:100%;height:220px;border:1px solid var(--line);border-radius
 </nav>
 
 <div class="zoom panel">
-  <button class="btn ico" id="zout" aria-label="Verkleinern">−</button>
+  <button class="btn ico" id="zout" aria-label="Verkleinern">‚àí</button>
   <output id="zl">100 %</output>
-  <button class="btn ico" id="zin" aria-label="Vergrößern">+</button>
+  <button class="btn ico" id="zin" aria-label="Vergr√∂√üern">+</button>
   <button class="btn" id="zfit" title="Alles zeigen (Umschalt+1)">Alles</button>
 </div>
 
@@ -164,12 +164,324 @@ textarea.json{width:100%;height:220px;border:1px solid var(--line);border-radius
 <input type="file" id="fin" accept=".json,application/json" hidden>
 <input type="file" id="iin" multiple hidden>
 
-<script src="github.js"></script>
 <script>
-/* Direkt als Datei geöffnet? Dann zum lokalen Server wechseln – nur dort funktioniert der Ordner-Sync. */
+/* Totem Board ‚Äì GitHub-Modus
+   Auf <name>.github.io/<repo>/ gibt es keinen Python-Server. Diese Datei √ºbernimmt dessen /api/...-Aufrufe
+   im Browser und liest/schreibt direkt im GitHub-Repository (gleiche Ordner-Logik wie server.py):
+   dateien/bilder, dateien/pdf, dateien/txt, dateien/<endung>, dateien/_papierkorb, dateien/.vorschau, board.json.
+   Ansehen geht ohne Anmeldung. Zum Speichern fragt die Seite einmal nach einem GitHub-Token (bleibt nur in diesem Browser).
+   Lokal (localhost) ist diese Datei wirkungslos. Zum Testen lokal: ?gh=besitzer/repo */
+(() => {
+  const q = new URLSearchParams(location.search).get('gh');
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+  let owner, repo;
+  if (q && q.includes('/')) [owner, repo] = q.split('/');
+  else if (m) { owner = m[1]; repo = location.pathname.split('/').filter(Boolean)[0]; }
+  if (!owner || !repo) return;
+
+  const API = `https://api.github.com/repos/${owner}/${repo}`;
+  const KEY = 'totem-gh-token';
+  const BILD = /\.(png|jpe?g|gif|webp|svg|avif|bmp)$/i;
+  const MIME_EXT = { 'image/png': '.png', 'image/jpeg': '.jpg', 'image/gif': '.gif', 'image/webp': '.webp', 'image/svg+xml': '.svg',
+    'image/avif': '.avif', 'image/bmp': '.bmp', 'application/pdf': '.pdf', 'text/plain': '.txt' };
+  const realFetch = window.fetch.bind(window);
+
+  let branch = 'main', head = null, etag = null, lastRefresh = 0, ready = null;
+  let tree = new Map();            // 'dateien/bilder/x.jpg' -> blob-sha
+  const firstSeen = new Map();     // Pfad -> Commit, in dem die Datei zuerst gesehen wurde (stabile Bild-URLs)
+  const textCache = new Map();     // blob-sha -> Text
+  const pending = new Map();       // Pfad -> {text} | {b64} | {sha} | null (l√∂schen)
+  let ver = 'gh', knownBoard = null, declined = false, chain = Promise.resolve(), boardTimer = 0;
+
+  const token = () => localStorage.getItem(KEY) || '';
+  const enc = p => p.split('/').map(encodeURIComponent).join('/');
+  const raw = (sha, p) => `https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${enc(p)}`;
+
+  async function gh(path, opt = {}) {
+    const h = { Accept: 'application/vnd.github+json', ...(opt.headers || {}) };
+    if (token()) h.Authorization = 'Bearer ' + token();
+    if (opt.body && typeof opt.body !== 'string') { opt.body = JSON.stringify(opt.body); h['Content-Type'] = 'application/json'; }
+    const r = await realFetch(path.startsWith('http') ? path : API + path, { ...opt, headers: h, cache: 'no-store' });
+    if (r.status === 304) return { notModified: true };
+    if (r.status === 401) { localStorage.removeItem(KEY); declined = false; throw new Error('GitHub-Token ung√ºltig ‚Äì beim n√§chsten Einf√ºgen neu eingeben'); }
+    if (r.status === 403 && token() && /personal access token|not accessible/i.test((await r.clone().json().catch(() => ({}))).message || '')) {
+      localStorage.removeItem(KEY); declined = false;   // Token ohne Schreibrecht: vergessen, beim n√§chsten Einf√ºgen neu fragen
+      throw new Error('Token darf nicht schreiben ‚Äì neuen Token mit ‚ÄûContents: Read and write‚Äú f√ºr dieses Repo anlegen und beim n√§chsten Einf√ºgen eingeben');
+    }
+    if (!r.ok) { const e = new Error(`GitHub: ${r.status} ${(await r.json().catch(() => ({}))).message || ''}`.trim()); e.status = r.status; throw e; }
+    r.etag = r.headers.get('ETag');
+    const j = await r.json(); Object.defineProperty(j, '_etag', { value: r.headers.get('ETag') }); return j;
+  }
+
+  /* ---------- Lesen ---------- */
+  async function loadTree(sha) {
+    const t = await gh(`/git/trees/${sha}?recursive=1`);
+    tree = new Map(t.tree.filter(e => e.type === 'blob').map(e => [e.path, e.sha]));
+    for (const p of tree.keys()) if (!firstSeen.has(p)) firstSeen.set(p, sha);
+    head = sha;
+    const b = tree.get('board.json') || null;
+    if (knownBoard === null) knownBoard = b;
+    else if (b !== knownBoard && !pending.has('board.json')) { knownBoard = b; ver = 'gh-' + Date.now(); }   // anderswo ge√§ndert -> Seite neu laden
+  }
+  async function refresh(force) {
+    const gap = token() ? 4000 : 20000;
+    if (!force && head && Date.now() - lastRefresh < gap) return;
+    lastRefresh = Date.now();
+    const r = await gh(`/git/ref/heads/${branch}`, { headers: etag ? { 'If-None-Match': etag } : {} });
+    if (r.notModified) return;
+    etag = r._etag;
+    if (r.object.sha !== head) await loadTree(r.object.sha);
+  }
+  function init() {
+    return ready ||= (async () => {
+      try { const info = await gh(''); branch = info.default_branch || 'main'; } catch (e) { }
+      await refresh(true);
+    })();
+  }
+
+  /* ---------- Schreiben (ein Commit pro Vorgang) ---------- */
+  async function ensureToken() {
+    if (token()) return token();
+    if (declined) throw new Error('Nur Ansicht ‚Äì zum Speichern Seite neu laden und GitHub-Token eingeben');
+    const t = (prompt('Zum Speichern ins GitHub-Repository einmalig einen GitHub-Token eingeben\n(Fine-grained Token, nur dieses Repository, Berechtigung ‚ÄûContents: Read and write‚Äú).\nAbbrechen = nur ansehen.') || '').trim();
+    if (!t) { declined = true; throw new Error('Nur Ansicht ‚Äì nichts gespeichert'); }
+    localStorage.setItem(KEY, t);
+    try { const info = await gh(''); if (info.permissions && !info.permissions.push) throw new Error('Token hat keine Schreibrechte'); }
+    catch (e) { localStorage.removeItem(KEY); throw e; }
+    return t;
+  }
+  const b64 = buf => { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); };
+
+  function commit(msg) { return chain = chain.then(() => flush(msg), () => flush(msg)); }
+  async function flush(msg) {
+    if (!pending.size) return;
+    await ensureToken(); await init();
+    const batch = new Map(pending);
+    for (const [p, v] of batch) if (v && v.b64 && !v.sha) v.sha = (await gh('/git/blobs', { method: 'POST', body: { content: v.b64, encoding: 'base64' } })).sha;
+    for (let attempt = 0; ; attempt++) {
+      const ref = await gh(`/git/ref/heads/${branch}`), base = ref.object.sha;
+      const baseTree = (await gh(`/git/commits/${base}`)).tree.sha;
+      if (base !== head) await loadTree(base);
+      const entries = [];
+      for (const [p, v] of batch) {
+        if (v === null) { if (tree.has(p)) entries.push({ path: p, mode: '100644', type: 'blob', sha: null }); }
+        else if (v.sha) entries.push({ path: p, mode: '100644', type: 'blob', sha: v.sha });
+        else entries.push({ path: p, mode: '100644', type: 'blob', content: v.text });
+      }
+      if (!entries.length) break;
+      const t = await gh('/git/trees', { method: 'POST', body: { base_tree: baseTree, tree: entries } });
+      const c = await gh('/git/commits', { method: 'POST', body: { message: msg, tree: t.sha, parents: [base] } });
+      try { await gh(`/git/refs/heads/${branch}`, { method: 'PATCH', body: { sha: c.sha } }); }
+      catch (e) { if (e.status === 422 && attempt < 3) continue; throw e; }
+      for (const p of batch.keys()) if (pending.get(p) === batch.get(p)) pending.delete(p);
+      await loadTree(c.sha); etag = null; knownBoard = tree.get('board.json') || null;
+      for (const [p, v] of batch) if (v !== null) firstSeen.set(p, c.sha);
+      break;
+    }
+  }
+
+  /* ---------- Namen wie server.py ---------- */
+  function kategorie(ext) { return BILD.test('x' + ext) ? 'bilder' : (ext.replace(/^\./, '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 12) || 'sonstige'); }
+  function sauber(name, ext) {
+    const base = String(name || '').split('/').pop(), stem = base.includes('.') ? base.slice(0, base.lastIndexOf('.')) : base;
+    let s = stem.replace(/[^\p{L}\p{N}_\-. ]+/gu, '').replace(/^[ .-]+|[ .-]+$/g, '');
+    if (!s) { const d = new Date(), z = n => String(n).padStart(2, '0'); s = `datei-${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`; }
+    return s.slice(0, 80) + ext.toLowerCase();
+  }
+  const exists = p => (tree.has(p) && pending.get(p) !== null) || (pending.has(p) && pending.get(p) !== null);
+  function frei(ordner, name) {
+    const dot = name.lastIndexOf('.'), stem = dot > 0 ? name.slice(0, dot) : name, ext = dot > 0 ? name.slice(dot) : '';
+    let n = name, i = 2; while (exists(`dateien/${ordner}/${n}`)) n = `${stem}-${i++}${ext}`; return n;
+  }
+  function zielPfad(name, mime) {
+    let ext = (String(name || '').match(/\.[A-Za-z0-9]{1,12}$/) || [''])[0].toLowerCase();
+    if (!ext) ext = MIME_EXT[String(mime || '').split(';')[0].trim().toLowerCase()] || '';
+    const k = kategorie(ext); return `${k}/${frei(k, sauber(name, ext))}`;
+  }
+  const coverPfad = rel => `dateien/.vorschau/${rel.replaceAll('/', '__')}.png`;
+  const trashPfad = rel => `dateien/_papierkorb/${rel.replaceAll('/', '__')}`;
+
+  /* PDF-Cover (erste Seite) im Browser rendern ‚Äì ersetzt sips */
+  async function pdfCover(buf) {
+    const L = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+    L.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+    const pg = await (await L.getDocument({ data: buf.slice(0) }).promise).getPage(1), v1 = pg.getViewport({ scale: 1 });
+    const vp = pg.getViewport({ scale: 1200 / Math.max(v1.width, v1.height) }), c = document.createElement('canvas');
+    c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+    const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height);
+    await pg.render({ canvasContext: cx, viewport: vp }).promise;
+    return new Promise(r => c.toBlob(b => b.arrayBuffer().then(r), 'image/png'));
+  }
+
+  /* ---------- Hashtags im Bild (XMP dc:subject), wie server.py ---------- */
+  const DC = 'http://purl.org/dc/elements/1.1/', XMPNS = 'http://ns.adobe.com/xap/1.0/\0';
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const unesc = s => { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; };
+  const subject = tags => tags.length ? '<dc:subject><rdf:Bag>' + tags.map(t => `<rdf:li>${esc(t)}</rdf:li>`).join('') + '</rdf:Bag></dc:subject>' : '';
+  const xmpNeu = tags => `<?xpacket begin="Ôªø" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="${DC}">${subject(tags)}</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`;
+  function xmpMischen(alt, tags) {
+    if (!alt) return xmpNeu(tags);
+    const s = alt.replace(/<dc:subject\b[\s\S]*?<\/dc:subject>|<dc:subject\s*\/>/g, ''), mm = s.match(/<rdf:Description\b[^>]*?(\/?)>/);
+    if (!mm) return xmpNeu(tags);
+    const selbst = !!mm[1]; let tag = selbst ? mm[0].slice(0, -2) + '>' : mm[0];
+    if (!s.includes('xmlns:dc=')) tag = tag.slice(0, -1) + ` xmlns:dc="${DC}">`;
+    return s.slice(0, mm.index) + tag + subject(tags) + (selbst ? '</rdf:Description>' : '') + s.slice(mm.index + mm[0].length);
+  }
+  function xmpTags(x) { const mm = (x || '').match(/<dc:subject\b[\s\S]*?<\/dc:subject>/); return mm ? [...mm[0].matchAll(/<rdf:li[^>]*>([\s\S]*?)<\/rdf:li>/g)].map(a => unesc(a[1]).trim()) : []; }
+  const te = new TextEncoder(), td = new TextDecoder();
+  const cat = parts => { const n = parts.reduce((a, p) => a + p.length, 0), o = new Uint8Array(n); let i = 0; for (const p of parts) { o.set(p, i); i += p.length; } return o; };
+  const u16 = n => new Uint8Array([n >> 8 & 255, n & 255]), u32 = n => new Uint8Array([n >>> 24 & 255, n >>> 16 & 255, n >>> 8 & 255, n & 255]);
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = a => { let c = 0xFFFFFFFF; for (const b of a) c = CRC[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function jpegXmp(d, tags) {
+    if (d[0] !== 0xFF || d[1] !== 0xD8) throw new Error('kein JPEG');
+    const ns = te.encode(XMPNS); let i = 2, segs = [], alt = null;
+    while (i + 4 <= d.length && d[i] === 0xFF) {
+      while (d[i + 1] === 0xFF) i++;
+      const mk = d[i + 1]; if (mk === 0xDA) break;
+      const n = d[i + 2] << 8 | d[i + 3], seg = d.subarray(i, i + 2 + n);
+      if (mk === 0xE1 && ns.every((b, k) => seg[4 + k] === b)) alt = td.decode(seg.subarray(4 + ns.length)); else segs.push([mk, seg]);
+      i += 2 + n;
+    }
+    if (!tags) return alt;
+    const pl = cat([ns, te.encode(xmpMischen(alt, tags))]); if (pl.length + 2 > 65535) throw new Error('Metadaten zu gro√ü');
+    const neu = cat([new Uint8Array([0xFF, 0xE1]), u16(pl.length + 2), pl]);
+    let k = 0; while (k < segs.length && (segs[k][0] === 0xE0 || segs[k][0] === 0xE1)) k++;
+    return cat([new Uint8Array([0xFF, 0xD8]), ...segs.slice(0, k).map(s => s[1]), neu, ...segs.slice(k).map(s => s[1]), d.subarray(i)]);
+  }
+  async function pngXmp(d, tags) {
+    const key = te.encode('XML:com.adobe.xmp\0'); let i = 8, chunks = [], alt = null;
+    while (i + 8 <= d.length) {
+      const n = (d[i] << 24 | d[i + 1] << 16 | d[i + 2] << 8 | d[i + 3]) >>> 0, typ = td.decode(d.subarray(i + 4, i + 8)), body = d.subarray(i + 8, i + 8 + n), voll = d.subarray(i, i + 12 + n);
+      i += 12 + n;
+      if (typ === 'iTXt' && key.every((b, k) => body[k] === b)) {
+        let r = body.subarray(key.length); const cf = r[0]; r = r.subarray(2);
+        r = r.subarray(r.indexOf(0) + 1); r = r.subarray(r.indexOf(0) + 1);
+        if (cf) { const ds = new Blob([r]).stream().pipeThrough(new DecompressionStream('deflate')); r = new Uint8Array(await new Response(ds).arrayBuffer()); }
+        alt = td.decode(r); continue;
+      }
+      chunks.push(voll);
+    }
+    if (!tags) return alt;
+    const body = cat([key, new Uint8Array([0, 0, 0, 0]), te.encode(xmpMischen(alt, tags))]), it = cat([te.encode('iTXt'), body]);
+    return cat([d.subarray(0, 8), chunks[0], u32(body.length), it, u32(crc32(it)), ...chunks.slice(1)]);
+  }
+
+  /* ---------- Board: Bild-Adressen umschreiben (lokal /dateien/‚Ä¶ <-> GitHub) ---------- */
+  const url = rel => { const p = 'dateien/' + rel; return raw(/\.txt$/i.test(rel) ? head : (firstSeen.get(p) || head), p); };
+  /* Cover: aus dem Repo, sonst im Browser aus der ersten PDF-Seite erzeugen (und mit Token gleich ins Repo legen) */
+  const covers = new Map();
+  function cover(rel) {
+    if (covers.has(rel)) return covers.get(rel) || '';
+    if (tree.has(coverPfad(rel))) return raw(firstSeen.get(coverPfad(rel)) || head, coverPfad(rel));
+    covers.set(rel, null);
+    (async () => {
+      const buf = await (await realFetch(raw(head, 'dateien/' + rel))).arrayBuffer(), png = await pdfCover(buf);
+      const u = URL.createObjectURL(new Blob([png], { type: 'image/png' })); covers.set(rel, u);
+      window.dispatchEvent(new CustomEvent('gh-cover', { detail: { rel, url: u } }));
+      if (token()) { pending.set(coverPfad(rel), { b64: b64(png) }); commit('PDF-Cover erzeugt').catch(() => { }); }
+    })().catch(e => { covers.delete(rel); console.warn('Cover', rel, e); });
+    return '';
+  }
+  function boardIn(d) { for (const it of (d && d.items) || []) if (it.file && it.src) it.src = it.type === 'img' ? url(it.file) : cover(it.file); return d; }
+  function boardOut(d) { for (const it of (d && d.items) || []) if (it.file && (it.src || (it.type === 'file' && /\.pdf$/i.test(it.file)))) it.src = (it.type === 'img' ? '/dateien/' : '/api/cover/') + enc(it.file); return d; }
+
+  async function textOf(sha, p) { if (!textCache.has(sha)) textCache.set(sha, await (await realFetch(raw(head, p))).text()); return textCache.get(sha); }
+  async function bytesOf(p) { return new Uint8Array(await (await realFetch(raw(head, p), { cache: 'no-store' })).arrayBuffer()); }
+
+  /* ---------- die /api/‚Ä¶ -Aufrufe ---------- */
+  const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', 'X-Version': ver } });
+  async function route(path, method, init) {
+    await init_();
+    const body = async () => JSON.parse(typeof init.body === 'string' ? init.body : await new Response(init.body).text());
+    if (path === '/api/board' && method === 'GET') {
+      if (!tree.has('board.json')) return json(null);
+      return json(boardIn(await (await realFetch(raw(head, 'board.json'))).json()));
+    }
+    if (path === '/api/board' && method === 'PUT') {
+      if (!token()) return json({ ok: true });                 // Besucher:innen: nur ansehen
+      pending.set('board.json', { text: JSON.stringify(boardOut(JSON.parse(init.body))) });
+      clearTimeout(boardTimer); boardTimer = setTimeout(() => commit('Board aktualisiert').catch(e => console.warn(e)), 2500);
+      return json({ ok: true });
+    }
+    if (path === '/api/files') {
+      await refresh().catch(() => { });
+      const out = [];
+      for (const [p, sha] of tree) {
+        const t = p.split('/'); if (t.length !== 3 || t[0] !== 'dateien' || t[1].startsWith('.') || t[1] === '_papierkorb' || t[2].startsWith('.')) continue;
+        if (pending.get(p) === null) continue;
+        const rel = t[1] + '/' + t[2], art = BILD.test(rel) ? 'bild' : /\.pdf$/i.test(rel) ? 'pdf' : /\.txt$/i.test(rel) ? 'text' : 'datei', e = { path: rel, art };
+        if (art === 'text') { const pv = pending.get(p); e.text = pv && pv.text != null ? pv.text : await textOf(sha, p).catch(() => ''); }
+        out.push(e);
+      }
+      return json(out.sort((a, b) => a.path.localeCompare(b.path)));
+    }
+    if (path.startsWith('/api/tags/') && method === 'GET') {
+      const rel = decodeURIComponent(path.slice(10));
+      if (!/\.(jpe?g|png)$/i.test(rel) || !tree.has('dateien/' + rel)) return json({});
+      try { const d = await bytesOf('dateien/' + rel); return json({ tags: xmpTags(/\.png$/i.test(rel) ? await pngXmp(d) : jpegXmp(d)) }); } catch (e) { return json({}); }
+    }
+    try {
+      if (path === '/api/upload') {
+        const name = decodeURIComponent((init.headers && (init.headers['X-Filename'] || init.headers.get?.('X-Filename'))) || '');
+        const file = init.body, buf = await new Response(file).arrayBuffer(), rel = zielPfad(name || file.name, file.type);
+        await ensureToken();
+        pending.set('dateien/' + rel, { b64: b64(buf) });
+        if (/\.pdf$/i.test(rel)) try { pending.set(coverPfad(rel), { b64: b64(await pdfCover(buf)) }); } catch (e) { }
+        await commit(`${rel.split('/').pop()} hinzugef√ºgt`); return json({ path: rel });
+      }
+      if (path === '/api/text') {
+        const text = (await body()).text || '', w = (text.match(/[\p{L}\p{N}_]+/gu) || []).slice(0, 6).join(' ') || 'text';
+        await ensureToken();
+        const rel = zielPfad(w.slice(0, 60) + '.txt', 'text/plain'); pending.set('dateien/' + rel, { text });
+        await commit(`${rel.split('/').pop()} angelegt`); return json({ path: rel });
+      }
+      if (path === '/api/text/save') {
+        const d = await body(); if (!/\.txt$/i.test(d.path)) throw new Error('keine Textdatei');
+        pending.set('dateien/' + d.path, { text: d.text || '' }); await commit(`${d.path.split('/').pop()} ge√§ndert`); return json({ ok: true });
+      }
+      if (path === '/api/tags') {
+        const d = await body(), p = 'dateien/' + d.path, tags = (d.tags || []).map(t => String(t).trim().slice(0, 80)).filter(Boolean).slice(0, 50);
+        if (/\.(jpe?g|png)$/i.test(d.path) && tree.has(p)) {
+          const b = await bytesOf(p), neu = /\.png$/i.test(d.path) ? await pngXmp(b, tags) : jpegXmp(b, tags);
+          pending.set(p, { b64: b64(neu) }); await commit(`Hashtags: ${d.path.split('/').pop()}`);
+        }
+        return json({ tags });   // PDFs/Texte: Hashtags stehen in board.json
+      }
+      if (path === '/api/trash' || path === '/api/restore') {
+        for (const rel of (await body()).paths || []) {
+          const a = 'dateien/' + rel, t = trashPfad(rel), [von, nach] = path === '/api/trash' ? [a, t] : [t, a];
+          if (tree.has(von) && pending.get(von) !== null && !(path === '/api/restore' && exists(nach))) { pending.set(nach, { sha: tree.get(von) }); pending.set(von, null); }
+        }
+        if (pending.size) await commit(path === '/api/trash' ? 'In den Papierkorb' : 'Aus dem Papierkorb zur√ºck');
+        return json({ ok: true });
+      }
+      if (path === '/api/fetch') {
+        const src = (await body()).url || ''; let r;
+        try { r = await realFetch(src); } catch (e) { throw new Error('Die Website erlaubt das Laden nicht ‚Äì Bild bitte speichern und hineinziehen'); }
+        const mime = (r.headers.get('Content-Type') || '').toLowerCase();
+        if (!mime.startsWith('image/') && !mime.includes('pdf')) throw new Error('Der Link zeigt auf kein Bild und kein PDF');
+        const b = await r.blob(), name = decodeURIComponent(new URL(src).pathname.split('/').pop() || '');
+        return route('/api/upload', 'POST', { headers: { 'X-Filename': encodeURIComponent(name) }, body: new File([b], name, { type: b.type }) });
+      }
+    } catch (e) { return json({ error: e.message }, 400); }
+    return json({ error: 'unbekannt' }, 404);
+  }
+  const init_ = init;
+
+  window.fetch = (input, opt = {}) => {
+    const u = typeof input === 'string' ? input : input.url;
+    if (u.startsWith('/api/')) return route(u.split('?')[0], (opt.method || 'GET').toUpperCase(), opt);
+    return realFetch(input, opt);
+  };
+  window.GH = { owner, repo, url, cover, logout() { localStorage.removeItem(KEY); } };
+})();
+</script>
+<script>
+/* Direkt als Datei ge√∂ffnet? Dann zum lokalen Server wechseln ‚Äì nur dort funktioniert der Ordner-Sync. */
 if(!/^https?:$/.test(location.protocol)){const go='http://localhost:4321/';
   fetch(go+'api/files',{mode:'no-cors'}).then(()=>location.replace(go)).catch(()=>{document.addEventListener('DOMContentLoaded',()=>{
-    document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;background:#fff;display:grid;place-items:center;z-index:99;font:16px/1.5 Helvetica Neue,Helvetica,Arial,sans-serif;color:#1e1e1e;padding:24px"><div style="max-width:520px"><h2 style="margin:0 0 8px">Server starten</h2><p>Das Board braucht den lokalen Server, damit Bilder im Ordner landen. Im Terminal ausführen:</p><pre style="background:#f2f2ef;padding:12px;border-radius:8px">cd ~/Desktop/Claudius/totem-board\npython3 server.py</pre><p>Dann <a href="http://localhost:4321/">http://localhost:4321</a> öffnen.</p></div></div>')})})}
+    document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;background:#fff;display:grid;place-items:center;z-index:99;font:16px/1.5 Helvetica Neue,Helvetica,Arial,sans-serif;color:#1e1e1e;padding:24px"><div style="max-width:520px"><h2 style="margin:0 0 8px">Server starten</h2><p>Das Board braucht den lokalen Server, damit Bilder im Ordner landen. Im Terminal ausf√ºhren:</p><pre style="background:#f2f2ef;padding:12px;border-radius:8px">cd ~/Desktop/Claudius/totem-board\npython3 server.py</pre><p>Dann <a href="http://localhost:4321/">http://localhost:4321</a> √∂ffnen.</p></div></div>')})})}
 </script>
 <script>
 {
@@ -227,7 +539,7 @@ function bbox(it){
   if(it.type==='section')return{x:it.x,y:it.y-30,w:it.w,h:it.h+30};
   if(it.type==='sticky'&&open_(it))return{x:it.x,y:it.y,w:it.w,h:fullH(it)};
   return{x:it.x,y:it.y,w:it.w,h:it.h}}
-/* Textbox: DIN A (1:√2), Schrift 16 px; ausgewählt oder in Bearbeitung zeigt sie den ganzen Text */
+/* Textbox: DIN A (1:‚àö2), Schrift 16 px; ausgew√§hlt oder in Bearbeitung zeigt sie den ganzen Text */
 const DIN={w:210,h:297},TS=16,TLH=TS*1.3;
 const open_=it=>editingId===it.id;
 const fullH=it=>Math.max(it.h,wrap(editingId===it.id?ed.value:(it.text||''),it.w-28,TS,500).length*TLH+28);
@@ -248,7 +560,7 @@ function layout(root){const GX=64,GY=16,memo=new Map();
 
 /* ---------- Render ---------- */
 const RANK={section:0,img:1,file:1,sticky:2,rect:2,ellipse:2,diamond:2,text:2,node:3,line:4,pen:5};
-/* ---------- Bilder: Schwarz/Weiß, Schwellenwert, Halbton-Bitmap (Raster 45°) ---------- */
+/* ---------- Bilder: Schwarz/Wei√ü, Schwellenwert, Halbton-Bitmap (Raster 45¬∞) ---------- */
 const HT=new Map(),htBusy=new Set();
 function halftone(it){const key=it.file||it.src;if(htBusy.has(key))return null;htBusy.add(key);
   const img=new Image();img.crossOrigin='anonymous';
@@ -262,8 +574,8 @@ function halftone(it){const key=it.file||it.src;if(htBusy.has(key))return null;h
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=x*cs+y*sn,v=-x*sn+y*cs,cu=(Math.floor(u/cell)+.5)*cell,cv=(Math.floor(v/cell)+.5)*cell;
       let l=lum((cu*cs-cv*sn)/cell,(cu*sn+cv*cs)/cell);l=Math.min(1,Math.max(0,(l-.5)*1.6+.5));   // Schwellenwert/Kontrast
       const r=cell*.72*Math.sqrt(1-l),du=u-cu,dv=v-cv,ink=du*du+dv*dv<r*r,i=(y*W+x)*4;
-      o[i]=o[i+1]=o[i+2]=ink?0:255;o[i+3]=255;            // ohne Überlagerung: schwarze Punkte auf Weiß
-      o2[i]=o2[i+1]=o2[i+2]=255;o2[i+3]=ink?255:0}        // mit Überlagerung: weiße Punkte auf transparent (Differenz)
+      o[i]=o[i+1]=o[i+2]=ink?0:255;o[i+3]=255;            // ohne √úberlagerung: schwarze Punkte auf Wei√ü
+      o2[i]=o2[i+1]=o2[i+2]=255;o2[i+3]=ink?255:0}        // mit √úberlagerung: wei√üe Punkte auf transparent (Differenz)
     const blob=d=>new Promise(res=>{cx.putImageData(d,0,0);c.toBlob(res,'image/png')});
     blob(out).then(b1=>blob(out2).then(b2=>{if(b1&&b2){HT.set(key,{off:URL.createObjectURL(b1),on:URL.createObjectURL(b2)});render()}}))}catch(e){}};
   img.src=it.src||fileURL(it.file);return null}
@@ -276,10 +588,10 @@ function itemSVG0(it){const id=`data-id="${it.id}"`,{x,y,w,h}=it;
   switch(it.type){
   case'section':{const lab=it.text||'Bereich';mctx.font=`600 13px ${FONT}`;const tw=mctx.measureText(lab).width+20;
     return `<g ${id}><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff" stroke="#1e1e1e" stroke-width="1" pointer-events="none"/><rect x="${x}" y="${y-30}" width="${tw}" height="24" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>${it.id===editingId?'':tsp([lab],x+10,y-13,13,600,'#1e1e1e','start')}</g>`}
-  case'sticky':{let L=[],H=h;   // Zeilen mit "# " sind Überschriften -> fett
+  case'sticky':{let L=[],H=h;   // Zeilen mit "# " sind √úberschriften -> fett
     for(const raw of String(it.text||'').split('\n')){const hd=/^# /.test(raw),wt=hd?700:500;for(const l of wrap(hd?raw.slice(2):raw,w-28,TS,wt))L.push({l,wt})}
     if(open_(it))H=fullH(it);
-    else{const max=Math.max(1,Math.floor((h-28)/TLH));if(L.length>max){L=L.slice(0,max);L[max-1]={...L[max-1],l:L[max-1].l.replace(/\s*\S*$/,'')+' …'}}}
+    else{const max=Math.max(1,Math.floor((h-28)/TLH));if(L.length>max){L=L.slice(0,max);L[max-1]={...L[max-1],l:L[max-1].l.replace(/\s*\S*$/,'')+' ‚Ä¶'}}}
     const T=it.text&&it.id!==editingId?`<text font-family="${FONT}" font-size="${TS}" fill="#1e1e1e">`+L.map((s,i)=>`<tspan x="${x+14}" y="${(y+14+TS*.98+i*TLH).toFixed(1)}" font-weight="${s.wt}">${esc(s.l)||' '}</tspan>`).join('')+'</text>':'';
     return `<g ${id}><rect x="${x}" y="${y}" width="${w}" height="${H}" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>${T}</g>`}
   case'rect':return `<g ${id}><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>${centered(it,16,500,12)}</g>`;
@@ -290,6 +602,7 @@ function itemSVG0(it){const id=`data-id="${it.id}"`,{x,y,w,h}=it;
   case'img':{const fx=S.blend!==false,ht=fx?(HT.get(it.file||it.src)||halftone(it)):null,at=`x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"`;
     return `<g ${id} class="imgg">${ht?`<image class="ht" href="${ht.on}" ${at}/><image class="hov" href="${esc(it.src)}" ${at}/>`:`<image href="${esc(it.src)}" ${at}/>`}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/></g>`}
   case'file':{const name=it.file.split('/').pop(),tt=`<title>${esc(name)}</title>`;
+    if(!it.src&&window.GH&&/\.pdf$/i.test(name)){const c=GH.cover(it.file);if(c)it.src=c}
     if(it.src)return `<g ${id}>${tt}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff"/><image href="${esc(it.src)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#1e1e1e" stroke-width="1"/></g>`;
     const ext=(name.match(/\.([^.]+)$/)?.[1]||'Datei').toUpperCase(),L=wrap(name,w-28,13,500).slice(0,4);
     return `<g ${id}>${tt}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/>${tsp([ext],x+14,y+14+22*.98,22,700,'#1e1e1e','start')}${tsp(L,x+14,y+h-16-(L.length-1)*13*1.3,13,500,'#6b6b66','start')}</g>`}
@@ -309,7 +622,7 @@ function boardInner(){const o=[...S.items].map((it,i)=>[it,i]).sort((a,b)=>(RANK
   const lo=rest.filter(i=>RANK[i.type]<3).map(itemSVG).join(''),hi=rest.filter(i=>RANK[i.type]>=3).map(itemSVG).join('');
   return lo+edgesSVG()+hi+top.map(itemSVG).join('')}
 function render(){world.innerHTML=boardInner();renderUI();renderCtx();paintHover()}
-/* Bild unter der Maus: im Bildbereich das Original und alle überlappenden Bilder in Farbe überlagert (Differenz) */
+/* Bild unter der Maus: im Bildbereich das Original und alle √ºberlappenden Bilder in Farbe √ºberlagert (Differenz) */
 var hoverId=null;
 const hits2=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function paintHover(){world.querySelector('#hovlayer')?.remove();
@@ -343,7 +656,7 @@ function renderCtx(){const its=[...sel].map(get).filter(Boolean);if(!its.length|
   if(one?.type==='text')h+=`<span class="sep"></span>`+[16,22,32,48].map(s=>`<button class="btn" data-size="${s}" aria-pressed="${(one.size||22)===s}">${s}</button>`).join('');
   if(one?.type==='node')h+=`<span class="sep"></span><button class="btn" data-a="child" title="Tab">+ Unterpunkt</button>`;
   if(one?.type==='line')h+=`<span class="sep"></span><button class="btn" data-a="arrow">${one.arrow===false?'Pfeil an':'Pfeil aus'}</button>`;
-  h+=`<span class="sep"></span><button class="btn" data-a="front" title="Nach vorne">Vorne</button><button class="btn" data-a="back" title="Nach hinten">Hinten</button><button class="btn ico" data-a="del" title="Löschen (Entf)" aria-label="Löschen"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>`;
+  h+=`<span class="sep"></span><button class="btn" data-a="front" title="Nach vorne">Vorne</button><button class="btn" data-a="back" title="Nach hinten">Hinten</button><button class="btn ico" data-a="del" title="L√∂schen (Entf)" aria-label="L√∂schen"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>`;
   ctx.innerHTML=h.replace(/^<span class="sep"><\/span>/,'');ctx.classList.add('on');
   const b=bounds(its),sx=b.x*view.k+view.x,sy=b.y*view.k+view.y,cw=ctx.offsetWidth,chh=ctx.offsetHeight;
   let L=sx+b.w*view.k/2-cw/2,T=sy-chh-14;if(T<70)T=sy+b.h*view.k+14;
@@ -364,17 +677,17 @@ const snap=()=>JSON.stringify(S.items);
 function push(s){hist.push(s);if(hist.length>150)hist.shift();fut.length=0}
 function change(fn){push(snap());fn();done()}
 function done(){render();save();syncFiles();syncTexts();renderTags()}
-/* Board -> Server (board.json), leicht verzögert */
+/* Board -> Server (board.json), leicht verz√∂gert */
 let saveT;function save(){S.title=$('#title').value;clearTimeout(saveT);saveT=setTimeout(()=>{
-  fetch('/api/board',{method:'PUT',headers:{'Content-Type':'application/json','X-Version':VER||''},body:JSON.stringify(S)}).then(r=>{if(r.status===409)location.reload()}).catch(()=>toast('Speichern fehlgeschlagen – läuft der Server?'))},250)}
-let VER=null;  // Board-Version vom Server; ändert sie sich, lädt der Tab neu
+  fetch('/api/board',{method:'PUT',headers:{'Content-Type':'application/json','X-Version':VER||''},body:JSON.stringify(S)}).then(r=>{if(r.status===409)location.reload()}).catch(()=>toast('Speichern fehlgeschlagen ‚Äì l√§uft der Server?'))},250)}
+let VER=null;  // Board-Version vom Server; √§ndert sie sich, l√§dt der Tab neu
 /* ---------- Ordner-Sync ---------- */
 const fileURL=p=>window.GH?GH.url(p):'/dateien/'+p.split('/').map(encodeURIComponent).join('/');
 const fileSet=()=>new Set(S.items.filter(i=>i.file).map(i=>i.file));
 let savedFiles=new Set(),inflight=0,gen=0;
 async function api(url,body){inflight++;gen++;try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const j=await r.json();if(!r.ok)throw new Error(j.error||'Fehler');return j}finally{inflight--;gen++}}
-/* Bild vom Board weg -> Datei in den Papierkorb; per Rückgängig wieder da -> Datei zurück */
+/* Bild vom Board weg -> Datei in den Papierkorb; per R√ºckg√§ngig wieder da -> Datei zur√ºck */
 function syncFiles(){const now=fileSet(),gone=[...savedFiles].filter(f=>!now.has(f)),back=[...now].filter(f=>!savedFiles.has(f));savedFiles=now;
   if(gone.length)api('/api/trash',{paths:gone}).catch(()=>{});
   if(back.length)api('/api/restore',{paths:back}).catch(()=>{})}
@@ -386,9 +699,9 @@ async function syncTexts(){
       try{const {path}=await api('/api/text',{text:it.text||''});it.file=path;fileText[path]=it.text||'';savedFiles.add(path);save();
         if(it.tags&&it.tags.length)api('/api/tags',{path,tags:it.tags}).catch(()=>{})}catch(e){}
       finally{making.delete(it.id)}}
-    else if(it.id!==editingId&&(it.text||'')!==fileText[it.file]){fileText[it.file]=it.text||'';   // auf dem Board geändert -> Datei schreiben
+    else if(it.id!==editingId&&(it.text||'')!==fileText[it.file]){fileText[it.file]=it.text||'';   // auf dem Board ge√§ndert -> Datei schreiben
       api('/api/text/save',{path:it.file,text:it.text||''}).catch(()=>{})}}}
-/* Ordner -> Board: neue Dateien platzieren, gelöschte entfernen */
+/* Ordner -> Board: neue Dateien platzieren, gel√∂schte entfernen */
 let polling=false;
 async function poll(){if(polling||inflight||drag||editingId)return;polling=true;const g=gen;
   try{const res=await fetch('/api/files',{cache:'no-store'});if(VER&&res.headers.get('X-Version')!==VER){location.reload();return}
@@ -396,20 +709,20 @@ async function poll(){if(polling||inflight||drag||editingId)return;polling=true;
     const have=new Set(list.map(f=>f.path)),onBoard=fileSet();
     const gone=S.items.filter(i=>i.file&&!have.has(i.file));
     if(gone.length){const ids=new Set(gone.map(i=>i.id));S.items=S.items.filter(i=>!ids.has(i.id)&&!(i.type==='line'&&(ids.has(i.from)||ids.has(i.to))));clean();done();
-      toast(gone.length===1?`„${gone[0].file.split('/').pop()}“ fehlt im Ordner – vom Board entfernt`:`${gone.length} Dateien fehlen im Ordner – vom Board entfernt`)}
-    let upd=0;for(const f of list)if(f.text!=null&&f.text!==fileText[f.path]){fileText[f.path]=f.text;   // .txt im Ordner geändert -> Board
+      toast(gone.length===1?`‚Äû${gone[0].file.split('/').pop()}‚Äú fehlt im Ordner ‚Äì vom Board entfernt`:`${gone.length} Dateien fehlen im Ordner ‚Äì vom Board entfernt`)}
+    let upd=0;for(const f of list)if(f.text!=null&&f.text!==fileText[f.path]){fileText[f.path]=f.text;   // .txt im Ordner ge√§ndert -> Board
       for(const it of S.items)if(it.file===f.path&&it.type==='sticky'&&it.text!==f.text){it.text=f.text;upd++}}
     if(upd){render();save();renderTags();const o=readerId&&get(readerId);if(o&&document.activeElement!==page)setPage(o.text)}
     const neu=list.filter(f=>!onBoard.has(f.path));
     for(const[i,f]of neu.entries())await placeFile(f.path,null,i,true);
-    if(neu.length)toast(neu.length===1?`„${neu[0].path.split('/').pop()}“ aus dem Ordner übernommen`:`${neu.length} Dateien aus dem Ordner übernommen`)}
+    if(neu.length)toast(neu.length===1?`‚Äû${neu[0].path.split('/').pop()}‚Äú aus dem Ordner √ºbernommen`:`${neu.length} Dateien aus dem Ordner √ºbernommen`)}
   catch(e){}finally{polling=false}}
 function undo(){if(!hist.length)return;fut.push(snap());S.items=JSON.parse(hist.pop());clean();done()}
 function redo(){if(!fut.length)return;hist.push(snap());S.items=JSON.parse(fut.pop());clean();done()}
 function clean(){for(const id of[...sel])if(!get(id))sel.delete(id)}
-function load(d){if(!d||!Array.isArray(d.items))throw new Error('Kein gültiges Board');S={title:String(d.title||'Board'),items:d.items};$('#title').value=S.title;sel.clear();hist.length=0;fut.length=0;render();fit();
+function load(d){if(!d||!Array.isArray(d.items))throw new Error('Kein g√ºltiges Board');S={title:String(d.title||'Board'),items:d.items};$('#title').value=S.title;sel.clear();hist.length=0;fut.length=0;render();fit();
   migrate().then(()=>{done()})}
-/* Schlicht: keine Verknüpfungen/Mindmap-Linien, alles weiß mit schwarzer Kontur */
+/* Schlicht: keine Verkn√ºpfungen/Mindmap-Linien, alles wei√ü mit schwarzer Kontur */
 function plain(){S.items=S.items.filter(i=>!['line','node','section'].includes(i.type)&&!(i.type==='text'&&/^Beispielinhalt/.test(i.text||'')));
   const resized=S.items.filter(i=>i.type==='sticky'&&(i.w!==DIN.w||i.h!==DIN.h));
   for(const i of resized){S.items=S.items.filter(x=>x!==i);const r=freeSpot(DIN.w,DIN.h);Object.assign(i,{x:r.x,y:r.y,w:DIN.w,h:DIN.h});S.items.push(i)}
@@ -518,24 +831,24 @@ svg.addEventListener('dblclick',e=>{const it=itemAt(e);
   if(it?.file&&it.type!=='sticky'){window.open(fileURL(it.file),'_blank');return}
   if(it&&!['pen','img','sticky'].includes(it.type)){sel=new Set([it.id]);edit(it)}});
 /* ---------- Hashtags: Leiste links, Sortieren nach Hashtag ---------- */
-/* Bilder: Hashtags aus der Bild-Ansicht · Textboxen: #wörter im Text */
+/* Bilder: Hashtags aus der Bild-Ansicht ¬∑ Textboxen: #w√∂rter im Text */
 const tagsOf=it=>it.type==='img'||it.type==='file'?(it.tags||[]).map(t=>t.toLowerCase()):it.type==='sticky'?[...new Set([...(it.tags||[]),...((it.text||'').match(/#[\p{L}\p{N}_-]+/gu)||[]).map(t=>t.slice(1))].map(t=>t.toLowerCase()))]:[];
 const allTags=()=>[...new Set(S.items.flatMap(tagsOf))].sort((a,b)=>a.localeCompare(b,'de'));
 const taglist=$('#taglist');let activeTag=null,homePos=null,anim=null;
 const FAV='\u2605';  // Favoriten verhalten sich wie ein Hashtag
 const hasTag=(i,tag)=>tag===FAV?!!i.fav:tagsOf(i).includes(tag);
 function renderTags(){const t=allTags();if(activeTag&&activeTag!==FAV&&!t.includes(activeTag))t.unshift(activeTag);
-  taglist.innerHTML=`<button data-tag="${FAV}" aria-pressed="${activeTag===FAV}">★ Favoriten</button>`+
+  taglist.innerHTML=`<button data-tag="${FAV}" aria-pressed="${activeTag===FAV}">‚òÖ Favoriten</button>`+
     (t.length?t.map(x=>`<button data-tag="${esc(x)}" aria-pressed="${x===activeTag}">#${esc(x)}</button>`).join(''):'<span class="leer">noch keine Hashtags</span>')}
 $('#tagbtn').addEventListener('click',()=>{taglist.hidden=!taglist.hidden;$('#tagbtn').setAttribute('aria-expanded',!taglist.hidden);renderTags()});
-/* Schalter: an = Halbton/Bitmap/Schwellenwert mit Überlagerung, aus = Bilder normal */
+/* Schalter: an = Halbton/Bitmap/Schwellenwert mit √úberlagerung, aus = Bilder normal */
 function applyBlend(){const on=S.blend!==false;svg.classList.toggle('blend',on);$('#blendbtn').setAttribute('aria-pressed',on);render()}
 $('#blendbtn').addEventListener('click',()=>{S.blend=S.blend===false;applyBlend();save()});
 taglist.addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(b)sortBy(b.dataset.tag)});
 $('#tagbar').addEventListener('pointerdown',e=>e.stopPropagation());
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-/* Mit Hashtag -> zufällig in die Mitte, ohne -> zufällig an den Rand; überall höchstens 40 % Überlappung.
-   Gleichen Hashtag nochmal klicken -> alles zurück an den alten Platz. */
+/* Mit Hashtag -> zuf√§llig in die Mitte, ohne -> zuf√§llig an den Rand; √ºberall h√∂chstens 40 % √úberlappung.
+   Gleichen Hashtag nochmal klicken -> alles zur√ºck an den alten Platz. */
 function sortBy(tag){const items=S.items.filter(i=>['img','file','sticky','rect','ellipse','diamond','text'].includes(i.type));
   if(tag===activeTag){activeTag=null;const back=new Map();if(homePos)for(const[id,p]of homePos)if(get(id))back.set(id,p);homePos=null;renderTags();moveTo(back);return}
   if(!activeTag)homePos=new Map(items.map(i=>[i.id,{x:i.x,y:i.y}]));
@@ -553,7 +866,7 @@ function sortBy(tag){const items=S.items.filter(i=>['img','file','sticky','rect'
     else if(d<2*vb.w+vb.h){px=vb.x+d-vb.w-vb.h;py=vb.y+vb.h+out}else{px=vb.x-out;py=vb.y+d-2*vb.w-vb.h}
     return{x:px-it.w/2,y:py-it.h/2,w:it.w,h:it.h}});
   moveTo(target)}
-/* sanft an die neuen Plätze gleiten (Rückgängig mit Cmd+Z) */
+/* sanft an die neuen Pl√§tze gleiten (R√ºckg√§ngig mit Cmd+Z) */
 function moveTo(target){if(anim)cancelAnimationFrame(anim);push(snap());
   const from=new Map([...target.keys()].map(id=>{const i=get(id);return[id,{x:i.x,y:i.y}]})),t0=performance.now(),D=650;
   const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);
@@ -563,7 +876,7 @@ function moveTo(target){if(anim)cancelAnimationFrame(anim);push(snap());
 /* ---------- Leseansicht ---------- */
 const reader=$('#reader'),page=$('#page');let readerId=null;
 function showReader(mode){reader.className='on '+mode;reader.setAttribute('aria-hidden','false');sel.clear();render()}
-/* Dokument-Seite: jede Zeile ein Block; Überschrift = Zeile mit "# " in der .txt */
+/* Dokument-Seite: jede Zeile ein Block; √úberschrift = Zeile mit "# " in der .txt */
 function setPage(text){page.innerHTML=String(text||'').split('\n').map(l=>{const hd=/^# /.test(l),t=hd?l.slice(2):l;return`<div${hd?' class="h"':''}>${t?esc(t):'<br>'}</div>`}).join('')}
 function getPage(){const out=[];
   for(const n of page.childNodes){if(n.nodeType===3){if(n.textContent)out.push(n.textContent);continue}if(n.nodeName==='BR'){out.push('');continue}
@@ -576,11 +889,11 @@ function toggleHeading(){wrapLoose();const sl=getSelection();if(!sl.rangeCount)r
   const on=!bl.every(x=>x.classList.contains('h'));bl.forEach(x=>x.classList.toggle('h',on))}
 page.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='b'){e.preventDefault();toggleHeading();return}
-  if((e.metaKey||e.ctrlKey)&&['i','u'].includes(e.key.toLowerCase())){e.preventDefault();return}   // nur Überschriften, keine weitere Formatierung
+  if((e.metaKey||e.ctrlKey)&&['i','u'].includes(e.key.toLowerCase())){e.preventDefault();return}   // nur √úberschriften, keine weitere Formatierung
   if(e.key==='Enter')setTimeout(()=>{const b=blockOf(getSelection().anchorNode);if(b?.classList?.contains('h')&&!b.textContent.trim())b.classList.remove('h')},0)});
 page.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
 function openReader(it){readerId=it.id;page.contentEditable='true';setPage(it.text);if(it.file)loadTags(it,ttags);else{ttags.value=showTags(it.tags||[]);ttags.dataset.dirty=''}page.scrollTop=0;showReader('txt')}
-/* Auf dem Board lostippen: leere DIN-Seite zum Schreiben, beim Schließen wird daraus eine Textbox (.txt) */
+/* Auf dem Board lostippen: leere DIN-Seite zum Schreiben, beim Schlie√üen wird daraus eine Textbox (.txt) */
 function openWriter(first){readerId='new';page.contentEditable='true';setPage(first);ttags.value='';ttags.dataset.dirty='';page.scrollTop=0;showReader('txt');page.focus();
   const r=document.createRange();r.selectNodeContents(page);r.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}
 /* Bild-Ansicht mit Hashtags -> Metadaten der Bilddatei */
@@ -659,7 +972,7 @@ ed.addEventListener('keydown',e=>{e.stopPropagation();const it=get(editingId);
   if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))ed.blur()});
 
 /* ---------- Keyboard ---------- */
-const TK={};  // keine Werkzeuge – nur einfügen und ansehen
+const TK={};  // keine Werkzeuge ‚Äì nur einf√ºgen und ansehen
 addEventListener('keydown',e=>{if(readerId){if(e.key==='Escape')closeReader();return}if(e.target.closest?.('input,textarea,#modal'))return;const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
   if(!mod&&e.key.length===1&&e.key!==' '&&!e.repeat){e.preventDefault();openWriter(e.key);return}
   if(e.key===' '&&!space){space=true;svg.classList.add('pan');e.preventDefault();return}
@@ -688,7 +1001,7 @@ addEventListener('keyup',e=>{if(e.key===' '){space=false;svg.classList.toggle('p
 async function upload(file){inflight++;gen++;try{
   const r=await fetch('/api/upload',{method:'POST',headers:{'Content-Type':file.type||'application/octet-stream','X-Filename':encodeURIComponent(file.name||'')},body:file});
   const j=await r.json();if(!r.ok)throw new Error(j.error||'Upload fehlgeschlagen');return j.path}finally{inflight--;gen++}}
-/* Neues Material zufällig verteilen: höchstens 40 % Überlappung mit jedem vorhandenen Element */
+/* Neues Material zuf√§llig verteilen: h√∂chstens 40 % √úberlappung mit jedem vorhandenen Element */
 function freeSpot(w,h){const items=S.items.filter(i=>i.type!=='section'),raw=i=>['pen','line'].includes(i.type)?bbox(i):{x:i.x,y:i.y,w:i.w,h:i.h};
   const vb={x:-view.x/view.k,y:-view.y/view.k,w:innerWidth/view.k,h:innerHeight/view.k},a=items.length?bounds(items):vb;
   const cx=a.x+a.w/2,cy=a.y+a.h/2;let W=Math.max(a.w,vb.w*.8,w*3),H=Math.max(a.h,vb.h*.8,h*3);
@@ -696,7 +1009,7 @@ function freeSpot(w,h){const items=S.items.filter(i=>i.type!=='section'),raw=i=>
     return ix<=0||iy<=0||ix*iy<=.4*Math.min(w*h,b.w*b.h)});
   for(let g=0;g<10;g++){for(let t=0;t<200;t++){const r={x:cx-W/2+Math.random()*Math.max(0,W-w),y:cy-H/2+Math.random()*Math.max(0,H-h)};if(ok(r))return r}W*=1.25;H*=1.25}
   return{x:cx-w/2,y:cy-h/2}}
-/* nach dem Einfügen: liegt das Neue außerhalb des Bildschirms, alles zeigen */
+/* nach dem Einf√ºgen: liegt das Neue au√üerhalb des Bildschirms, alles zeigen */
 function showNew(r,w,h){const sx=r.x*view.k+view.x,sy=r.y*view.k+view.y;if(sx<0||sy<0||sx+w*view.k>innerWidth||sy+h*view.k>innerHeight)fit()}
 /* Datei aus dem Ordner aufs Board setzen */
 const artOf=p=>/\.(png|jpe?g|gif|webp|svg|avif|bmp)$/i.test(p)?'bild':/\.pdf$/i.test(p)?'pdf':/\.txt$/i.test(p)?'text':'datei';
@@ -715,14 +1028,17 @@ function placeFile(path,at,i=0,fromFolder){inflight++;
     if(a==='datei'){add('file',null,180,180,180);fin();return}
     const img=new Image(),src=a==='pdf'?coverURL(path):fileURL(path);
     img.onload=()=>{add(a==='pdf'?'file':'img',src,img.naturalWidth||400,img.naturalHeight||300,a==='pdf'?300:420);fin()};
-    img.onerror=()=>{add('file',null,180,180,180);fin()};img.src=src})}
-async function addFile(file,at,i=0){try{const p=await upload(file);await placeFile(p,at,i);toast(`Gespeichert in „${p.split('/')[0]}“`)}catch(e){toast(e.message)}}
+    img.onerror=()=>{add('file',null,180,180,180);fin()};
+    if(!src&&window.GH){addEventListener('gh-cover',function h(e){if(e.detail.rel!==path)return;removeEventListener('gh-cover',h);img.src=e.detail.url})}else img.src=src})}
+/* GitHub-Modus: nachtr√§glich erzeugte PDF-Cover einsetzen */
+addEventListener('gh-cover',e=>{let n=0;for(const it of S.items)if(it.file===e.detail.rel&&it.type==='file'){it.src=e.detail.url;n++}if(n)render()});
+async function addFile(file,at,i=0){try{const p=await upload(file);await placeFile(p,at,i);toast(`Gespeichert in ‚Äû${p.split('/')[0]}‚Äú`)}catch(e){toast(e.message)}}
 async function addUrl(url,at,fallback){try{let p;
     if(url.startsWith('data:')){const b=await(await fetch(url)).blob();p=await upload(new File([b],'',{type:b.type}))}
-    else{inflight++;gen++;toast('Wird geladen …');try{p=(await api('/api/fetch',{url})).path}finally{inflight--;gen++}}
-    await placeFile(p,at);toast(`Gespeichert in „${p.split('/')[0]}“`)}
+    else{inflight++;gen++;toast('Wird geladen ‚Ä¶');try{p=(await api('/api/fetch',{url})).path}finally{inflight--;gen++}}
+    await placeFile(p,at);toast(`Gespeichert in ‚Äû${p.split('/')[0]}‚Äú`)}
   catch(e){if(fallback)stickyAt(fallback,at);else toast(e.message)}}
-/* Eingefügter Text: immer gleiche Box im DIN-Format, zufällig platziert */
+/* Eingef√ºgter Text: immer gleiche Box im DIN-Format, zuf√§llig platziert */
 function stickyAt(t,tags){t=t.trim().slice(0,20000);const r=freeSpot(DIN.w,DIN.h);
   change(()=>{S.items.push({id:uid(),type:'sticky',text:t,...(tags&&tags.length?{tags}:{}),x:r.x,y:r.y,w:DIN.w,h:DIN.h,color:'#ffffff'})});showNew(r,DIN.w,DIN.h)}
 /* Bild-Link aus kopiertem/gezogenem Web-Inhalt holen */
@@ -753,7 +1069,7 @@ $('#undo').onclick=undo;$('#redo').onclick=redo;
 $('#zin').onclick=()=>zoomAt(1.2,innerWidth/2,innerHeight/2);$('#zout').onclick=()=>zoomAt(1/1.2,innerWidth/2,innerHeight/2);$('#zfit').onclick=fit;
 $('#title').addEventListener('input',save);
 $('#title').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
-let tt;function toast(m){const t=$('#toast');if(/failed to fetch|load failed|networkerror/i.test(m))m='Server nicht erreichbar – bitte http://localhost:4321 nutzen und „python3 server.py“ laufen lassen';t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+let tt;function toast(m){const t=$('#toast');if(/failed to fetch|load failed|networkerror/i.test(m))m='Server nicht erreichbar ‚Äì bitte http://localhost:4321 nutzen und ‚Äûpython3 server.py‚Äú laufen lassen';t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 
 /* ---------- Modal helpers ---------- */
 const modal=$('#modal'),mb=$('#mbody');
@@ -761,31 +1077,31 @@ function open(html){mb.innerHTML=html;modal.classList.add('on');mb.querySelector
 function close(){modal.classList.remove('on')}
 modal.addEventListener('pointerdown',e=>{if(e.target===modal)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))close()});
-const head=(t,s)=>`<div class="mhead"><div><h2>${t}</h2>${s?`<p>${s}</p>`:''}</div><button class="btn ico" data-close aria-label="Schließen">✕</button></div>`;
+const head=(t,s)=>`<div class="mhead"><div><h2>${t}</h2>${s?`<p>${s}</p>`:''}</div><button class="btn ico" data-close aria-label="Schlie√üen">‚úï</button></div>`;
 function dl(name,data,type){try{const a=document.createElement('a');a.href=String(data).startsWith('data:')?data:URL.createObjectURL(new Blob([data],{type}));
-  a.download=name;document.body.appendChild(a);a.click();a.remove();toast(name+' wird heruntergeladen')}catch(e){toast('Download blockiert – bitte „Kopieren“ nutzen')}}
-async function copy(t){try{await navigator.clipboard.writeText(t);toast('Kopiert')}catch(e){toast('Kopieren nicht erlaubt – Text markieren und Strg+C')}}
-function help(){open(head('Tastenkürzel')+`<div class="keys">
-<kbd>Ziehen</kbd><span>Leere Fläche ziehen: verschieben · Element ziehen: bewegen · Umschalt+Ziehen: mehrere auswählen</span>
-<kbd>Klick</kbd><span>Textbox öffnet groß im DIN-Format · Klick daneben: zurück · Doppelklick auf Datei: öffnen · Entf: löschen</span>
-<kbd>Strg Z / Umschalt Z</kbd><span>Rückgängig · Wiederholen</span>
-<kbd>Strg C V D X A</kbd><span>Kopieren · Einfügen · Duplizieren · Ausschneiden · Alles</span>
+  a.download=name;document.body.appendChild(a);a.click();a.remove();toast(name+' wird heruntergeladen')}catch(e){toast('Download blockiert ‚Äì bitte ‚ÄûKopieren‚Äú nutzen')}}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Kopiert')}catch(e){toast('Kopieren nicht erlaubt ‚Äì Text markieren und Strg+C')}}
+function help(){open(head('Tastenk√ºrzel')+`<div class="keys">
+<kbd>Ziehen</kbd><span>Leere Fl√§che ziehen: verschieben ¬∑ Element ziehen: bewegen ¬∑ Umschalt+Ziehen: mehrere ausw√§hlen</span>
+<kbd>Klick</kbd><span>Textbox √∂ffnet gro√ü im DIN-Format ¬∑ Klick daneben: zur√ºck ¬∑ Doppelklick auf Datei: √∂ffnen ¬∑ Entf: l√∂schen</span>
+<kbd>Strg Z / Umschalt Z</kbd><span>R√ºckg√§ngig ¬∑ Wiederholen</span>
+<kbd>Strg C V D X A</kbd><span>Kopieren ¬∑ Einf√ºgen ¬∑ Duplizieren ¬∑ Ausschneiden ¬∑ Alles</span>
 <kbd>Alt + Ziehen</kbd><span>Kopie ziehen</span>
 <kbd>Pfeiltasten</kbd><span>Verschieben (mit Umschalt: 10er-Schritte)</span>
-<kbd>Strg + Mausrad</kbd><span>Zoomen · Mausrad allein: verschieben · <kbd>Umschalt 1</kbd> alles zeigen</span>
-<kbd>Einfügen</kbd><span>Dateien per Drag & Drop oder Strg+V aufs Board – Bilder landen in <code>dateien/bilder</code>, PDFs in <code>dateien/pdf</code>, Texte als .txt in <code>dateien/txt</code>, alles andere in einem Ordner mit seiner Endung. Text wird zu einer Textbox im DIN-Format. Neues wird zufällig auf dem Board verteilt.</span>
-<kbd>Ordner</kbd><span>Datei in einen Ordner unter <code>dateien/</code> legen → erscheint auf dem Board · dort löschen → verschwindet vom Board</span></div>`)}
+<kbd>Strg + Mausrad</kbd><span>Zoomen ¬∑ Mausrad allein: verschieben ¬∑ <kbd>Umschalt 1</kbd> alles zeigen</span>
+<kbd>Einf√ºgen</kbd><span>Dateien per Drag & Drop oder Strg+V aufs Board ‚Äì Bilder landen in <code>dateien/bilder</code>, PDFs in <code>dateien/pdf</code>, Texte als .txt in <code>dateien/txt</code>, alles andere in einem Ordner mit seiner Endung. Text wird zu einer Textbox im DIN-Format. Neues wird zuf√§llig auf dem Board verteilt.</span>
+<kbd>Ordner</kbd><span>Datei in einen Ordner unter <code>dateien/</code> legen ‚Üí erscheint auf dem Board ¬∑ dort l√∂schen ‚Üí verschwindet vom Board</span></div>`)}
 $('#help').onclick=help;
 
 function fileMenu(){const json=JSON.stringify({title:$('#title').value,items:S.items},null,1);
-  open(head('Datei','Das Board wird automatisch in <code>board.json</code> gespeichert. Dateien liegen in <code>dateien/</code>, je Dateityp ein Ordner (<code>bilder</code>, <code>pdf</code>, <code>docx</code> …): was du dort ablegst, erscheint auf dem Board; was du vom Board löschst, wandert nach <code>dateien/_papierkorb</code>.')+
-  `<div class="row"><button class="btn" id="fNew">Neues leeres Board</button><button class="btn" id="fImp">JSON importieren</button><button class="btn" id="fImg">Dateien hinzufügen</button></div>
+  open(head('Datei','Das Board wird automatisch in <code>board.json</code> gespeichert. Dateien liegen in <code>dateien/</code>, je Dateityp ein Ordner (<code>bilder</code>, <code>pdf</code>, <code>docx</code> ‚Ä¶): was du dort ablegst, erscheint auf dem Board; was du vom Board l√∂schst, wandert nach <code>dateien/_papierkorb</code>.')+
+  `<div class="row"><button class="btn" id="fNew">Neues leeres Board</button><button class="btn" id="fImp">JSON importieren</button><button class="btn" id="fImg">Dateien hinzuf√ºgen</button></div>
   <textarea class="json" id="fTxt" readonly aria-label="Board als JSON"></textarea>
   <div class="row"><button class="btn" id="fCopy">JSON kopieren</button><button class="btn" id="fDl">board.json herunterladen</button></div>`);
   $('#fTxt').value=json;
   $('#fCopy').onclick=()=>copy(json);$('#fDl').onclick=()=>dl('board.json',json,'application/json');
   $('#fImp').onclick=()=>$('#fin').click();$('#fImg').onclick=()=>$('#iin').click();
-  $('#fNew').onclick=()=>{push(snap());S.items=[];sel.clear();$('#title').value='Unbenanntes Board';close();done();view={x:innerWidth/2,y:innerHeight/2,k:1};applyView();toast('Neues Board – Rückgängig holt das alte zurück')}}
+  $('#fNew').onclick=()=>{push(snap());S.items=[];sel.clear();$('#title').value='Unbenanntes Board';close();done();view={x:innerWidth/2,y:innerHeight/2,k:1};applyView();toast('Neues Board ‚Äì R√ºckg√§ngig holt das alte zur√ºck')}}
 $('#file').onclick=fileMenu;
 $('#fin').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);push(snap());load(d);close();toast('Board importiert')}catch(err){toast('Datei konnte nicht gelesen werden')}});e.target.value=''};
 $('#iin').onchange=e=>{const f=[...e.target.files];if(f.length){close();f.forEach((x,i)=>addFile(x,null,i))}e.target.value=''};
@@ -798,15 +1114,15 @@ function previewSVG(W,H){const b=bounds(),pad=56,foot=54,k=Math.min((W-pad*2)/b.
   <g transform="translate(${tx} ${ty}) scale(${k})">${boardInner()}</g>
   <rect x="0" y="${H-foot}" width="${W}" height="${foot}" fill="#1e1e1e"/><rect x="28" y="${H-foot+15}" width="24" height="24" rx="6" fill="#ffffff"/>
   <text x="64" y="${H-foot+33}" font-family="${FONT}" font-size="19" font-weight="700" fill="#fff">${esc(title)}</text>
-  <text x="${W-28}" y="${H-foot+33}" font-family="${FONT}" font-size="15" fill="#bdbdb6" text-anchor="end">${S.items.length} Elemente · Totem Board</text></svg>`}
-async function toPNG(W,H){const saved=S.items;  // Bilder für die Vorschau einbetten
+  <text x="${W-28}" y="${H-foot+33}" font-family="${FONT}" font-size="15" fill="#bdbdb6" text-anchor="end">${S.items.length} Elemente ¬∑ Totem Board</text></svg>`}
+async function toPNG(W,H){const saved=S.items;  // Bilder f√ºr die Vorschau einbetten
   S={...S,items:await Promise.all(saved.map(async it=>{if(!it.src||String(it.src).startsWith('data:'))return it;
     try{const b=await(await fetch(it.src)).blob();const src=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});return{...it,src}}catch(e){return it}}))};
   try{return await svgToPNG(W,H)}finally{S={...S,items:saved}}}
 function svgToPNG(W,H){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;
   c.getContext('2d').drawImage(img,0,0);try{res(c.toDataURL('image/png'))}catch(e){rej(e)}};img.onerror=rej;
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(previewSVG(W,H))})}
-const slugify=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'board';
+const slugify=s=>String(s).toLowerCase().replace(/√§/g,'ae').replace(/√∂/g,'oe').replace(/√º/g,'ue').replace(/√ü/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'board';
 function boardPage(base,slug,title){const url=base.replace(/\/?$/,'/')+'boards/'+slug+'/',a=esc,t=a(title),img=a(url+'preview.png');
   return `<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
@@ -814,7 +1130,7 @@ function boardPage(base,slug,title){const url=base.replace(/\/?$/,'/')+'boards/'
 <meta name="description" content="Board: ${t}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${t}">
-<meta property="og:description" content="Board · ${S.items.length} Elemente">
+<meta property="og:description" content="Board ¬∑ ${S.items.length} Elemente">
 <meta property="og:url" content="${a(url)}">
 <meta property="og:image" content="${img}">
 <meta property="og:image:width" content="1200">
@@ -827,10 +1143,10 @@ let lastBase='https://DEIN-NAME.github.io/totem/';
 try{lastBase=localStorage.getItem('totem-base')||lastBase}catch(e){}
 async function arena(){sel.clear();render();let png='';try{png=await toPNG(1200,630)}catch(e){toast('Vorschau konnte nicht erzeugt werden')}
   const slug=slugify($('#title').value),json=JSON.stringify({title:$('#title').value,items:S.items});
-  open(head('Vorschau für Are.na','Are.na zeigt bei einem Link das og:image der Seite. Dieser Export erzeugt genau das: ein Gesamtbild des Boards plus eine kleine Board-Seite, die darauf verweist.')+
+  open(head('Vorschau f√ºr Are.na','Are.na zeigt bei einem Link das og:image der Seite. Dieser Export erzeugt genau das: ein Gesamtbild des Boards plus eine kleine Board-Seite, die darauf verweist.')+
   `<div class="grid2"><div>
     <div class="card"><img id="aImg" alt="Vorschaubild des Boards"><div><b id="aT"></b><span id="aU"></span></div></div>
-    <p class="note">So erscheint der Link als Are.na-Block (1200 × 630 px).</p></div>
+    <p class="note">So erscheint der Link als Are.na-Block (1200 √ó 630 px).</p></div>
    <div>
     <label class="f">GitHub-Pages-Adresse deines Repos<input id="aBase" inputmode="url" spellcheck="false"></label>
     <label class="f">Name des Boards im Link<input id="aSlug" spellcheck="false"></label>
@@ -838,9 +1154,9 @@ async function arena(){sel.clear();render();let png='';try{png=await toPNG(1200,
     <div class="row"><button class="btn" id="cUrl">Link kopieren</button><button class="btn" id="cHtml">HTML kopieren</button></div>
    </div></div>
    <ol class="steps"><li>Lege im Repo den Ordner <code id="aDir"></code> an und speichere dort die drei Dateien.</li>
-   <li>Committen und pushen; GitHub Pages veröffentlicht nach etwa einer Minute.</li>
-   <li>Den Link in einen Are.na-Kanal einfügen. Are.na lädt <code>preview.png</code> als Bild des Blocks; ein Klick öffnet das Board.</li>
-   <li>Nach Änderungen neu exportieren und <code>preview.png</code> ersetzen. Are.na speichert Bilder zwischen – bei Bedarf den Block neu anlegen.</li></ol>
+   <li>Committen und pushen; GitHub Pages ver√∂ffentlicht nach etwa einer Minute.</li>
+   <li>Den Link in einen Are.na-Kanal einf√ºgen. Are.na l√§dt <code>preview.png</code> als Bild des Blocks; ein Klick √∂ffnet das Board.</li>
+   <li>Nach √Ñnderungen neu exportieren und <code>preview.png</code> ersetzen. Are.na speichert Bilder zwischen ‚Äì bei Bedarf den Block neu anlegen.</li></ol>
    <p class="note">In der Claude-Vorschau sind Downloads gesperrt; dort Bild per Rechtsklick speichern und Texte kopieren. Auf GitHub Pages funktionieren die Buttons direkt.</p>`);
   const base=$('#aBase'),sl=$('#aSlug');base.value=lastBase;sl.value=slug;$('#aImg').src=png;$('#aT').textContent=$('#title').value||'Board';
   const url=()=>base.value.replace(/\/?$/,'/')+'boards/'+slugify(sl.value)+'/';
@@ -854,22 +1170,22 @@ $('#arena').onclick=arena;
 /* ---------- Start ---------- */
 function sample(){S.items=[]}
 function oldSample(){const R={id:uid(),type:'node',text:'Totem',x:0,y:0,color:'#1e1e1e'};const items=[R];S.items=items;fitNode(R);
-  const tree=[['Material',['Holz','Ton','Textil']],['Form',['Vertikal','Gestapelt']],['Bedeutung',['Ahnen','Gemeinschaft','Schutz']],['Ort',['Draußen','Ausstellung']]];
+  const tree=[['Material',['Holz','Ton','Textil']],['Form',['Vertikal','Gestapelt']],['Bedeutung',['Ahnen','Gemeinschaft','Schutz']],['Ort',['Drau√üen','Ausstellung']]];
   tree.forEach(([t,sub],i)=>{const n={id:uid(),type:'node',parent:R.id,text:t,x:0,y:0,color:PAL[i]};fitNode(n);items.push(n);
     sub.forEach(s=>{const c={id:uid(),type:'node',parent:n.id,text:s,x:0,y:0,color:PAL[i]};fitNode(c);items.push(c)})});
   layout(R);const sec={id:uid(),type:'section',text:'Recherche',x:-520,y:-200,w:430,h:400,color:'#f1f1ef'};items.unshift(sec);
-  const s1={id:uid(),type:'sticky',text:'Pfahl aus Zedernholz, Nordwestküste – Figuren erzählen Familiengeschichte',x:-495,y:-170,w:180,h:180,color:'#ffe27a'};
-  const s2={id:uid(),type:'sticky',text:'Frage: Was wäre ein Totem für unsere Stadt?',x:-290,y:-170,w:180,h:180,color:'#a8d2ff'};
-  const s3={id:uid(),type:'sticky',text:'Fotos vom Material-Workshop hier einfügen',x:-495,y:30,w:180,h:150,color:'#b5e8c3'};
+  const s1={id:uid(),type:'sticky',text:'Pfahl aus Zedernholz, Nordwestk√ºste ‚Äì Figuren erz√§hlen Familiengeschichte',x:-495,y:-170,w:180,h:180,color:'#ffe27a'};
+  const s2={id:uid(),type:'sticky',text:'Frage: Was w√§re ein Totem f√ºr unsere Stadt?',x:-290,y:-170,w:180,h:180,color:'#a8d2ff'};
+  const s3={id:uid(),type:'sticky',text:'Fotos vom Material-Workshop hier einf√ºgen',x:-495,y:30,w:180,h:150,color:'#b5e8c3'};
   items.push(s1,s2,s3,{id:uid(),type:'line',from:s2.id,to:R.id,color:'#1e1e1e',arrow:true},
-    {id:uid(),type:'text',text:'Beispielinhalt – „Datei → Neues leeres Board“ leert alles.',x:-520,y:260,w:430,h:24,size:16,color:'#6b6b66'})}
-(async()=>{let d=null;try{d=await(await fetch('/api/board',{cache:'no-store'})).json()}catch(e){toast(window.GH?'GitHub nicht erreichbar':'Server nicht erreichbar – bitte „python3 server.py“ starten')}
-  if(!d){try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}  // altes Browser-Board einmalig übernehmen
+    {id:uid(),type:'text',text:'Beispielinhalt ‚Äì ‚ÄûDatei ‚Üí Neues leeres Board‚Äú leert alles.',x:-520,y:260,w:430,h:24,size:16,color:'#6b6b66'})}
+(async()=>{let d=null;try{d=await(await fetch('/api/board',{cache:'no-store'})).json()}catch(e){toast(window.GH?'GitHub nicht erreichbar':'Server nicht erreichbar ‚Äì bitte ‚Äûpython3 server.py‚Äú starten')}
+  if(!d){try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}  // altes Browser-Board einmalig √ºbernehmen
   if(d&&Array.isArray(d.items)){S=d;$('#title').value=d.title||'Board'}else sample();
   setTool('select');render();fit();await migrate();savedFiles=fileSet();
   try{const res=await fetch('/api/files',{cache:'no-store'});VER=res.headers.get('X-Version');
     for(const f of await res.json())if(f.text!=null)fileText[f.path]=f.text}catch(e){}
-  /* .txt als Karte -> Textbox; doppelte Textboxen ohne Datei zusammenführen */
+  /* .txt als Karte -> Textbox; doppelte Textboxen ohne Datei zusammenf√ºhren */
   for(const it of S.items)if(it.type==='file'&&/\.txt$/i.test(it.file)){it.type='sticky';delete it.src;it.text=fileText[it.file]??'';Object.assign(it,{w:DIN.w,h:DIN.h,color:'#ffffff'})}
   for(const it of [...S.items]){if(it.type!=='sticky'||it.file)continue;
     const match=Object.keys(fileText).find(p=>fileText[p]===(it.text||''));if(!match)continue;
@@ -879,7 +1195,7 @@ function oldSample(){const R={id:uid(),type:'node',text:'Totem',x:0,y:0,color:'#
   poll();setInterval(poll,1500)})();
 addEventListener('resize',()=>{renderCtx()});
 if(location.hash.startsWith('#b=')){const slug=location.hash.slice(3).replace(/[^a-z0-9-]/g,'');
-  fetch('boards/'+slug+'/board.json').then(r=>r.json()).then(d=>{load(d);toast('Board „'+d.title+'“ geladen')}).catch(()=>toast('Board nicht gefunden'))}
+  fetch('boards/'+slug+'/board.json').then(r=>r.json()).then(d=>{load(d);toast('Board ‚Äû'+d.title+'‚Äú geladen')}).catch(()=>toast('Board nicht gefunden'))}
 }
 </script>
 </body>
